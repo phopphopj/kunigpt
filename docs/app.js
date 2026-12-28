@@ -23,7 +23,7 @@ $("load").addEventListener("click", async () => {
   try {
     const adapter = await navigator.gpu.requestAdapter(); if (!adapter) throw new Error("No compatible GPU adapter was found.");
     const { CreateMLCEngine } = await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
-    engine = await CreateMLCEngine(MODEL, {initProgressCallback: report => { $("progress").value = Math.max(0, Math.min(1, report.progress || 0)); $("load-text").textContent = report.text || "loading…"; }});
+    engine = await CreateMLCEngine(MODEL, {initProgressCallback: report => { $("progress").value = Math.max(0, Math.min(1, report.progress || 0)); $("load-text").textContent = "loading… " + Math.round(Math.max(0, Math.min(1, report.progress || 0)) * 100) + "%"; }});
     $("state").textContent = "ready"; $("setup").hidden = true; $("prompt").focus(); render();
   } catch (e) { $("state").textContent = "not loaded"; $("load-text").textContent = "could not load the model. check your connection, available memory and webgpu support; then retry."; console.error(e); }
   finally { loading = false; sync(); }
