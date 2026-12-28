@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>KuniGPT · Kuzushi 1</title><link rel="stylesheet" href="./styles.css"></head>
-<body><header><a class="wordmark" href="./" aria-label="KuniGPT home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>kuni<span>gpt</span></a><div class="head-actions"><button id="clear" type="button" class="quiet">new chat</button><span id="state" class="state" role="status">not loaded</span></div></header>
-<main><section id="intro"><h1>what’s on your mind?</h1><div id="setup" class="setup"><p class="load-note">first load downloads the model · webgpu required</p><button id="load" type="button" class="primary">load kuzushi 1</button><progress id="progress" max="1" value="0" hidden></progress><p id="load-text" role="status" aria-live="polite"></p></div></section>
+<body><main id="main">
+<div class="modelbar">
+<button id="load" type="button" class="model-control" title="Download and load the model in your browser">kuzushi 1 <span id="load-state">· load</span></button>
+<details id="model-menu" hidden><summary class="model-control">kuzushi 1 <span aria-hidden="true">⌄</span></summary><div class="menu-panel"><button id="clear" type="button">new chat</button><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct" target="_blank" rel="noopener noreferrer">qwen2.5-1.5b-instruct</a><p>local chat history · ai may make mistakes.</p></div></details>
+</div>
 <section id="chat" aria-label="conversation" aria-live="polite"></section>
-<form id="composer" class="composer"><label class="sr-only" for="prompt">your message</label><textarea id="prompt" placeholder="ask anything" rows="2" maxlength="2000" required></textarea><div class="compose-row"><span>kuzushi 1</span><button id="send" type="submit" disabled aria-label="send message">↑</button></div></form><p id="error" role="alert"></p>
-<footer><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct" target="_blank" rel="noopener noreferrer">qwen2.5-1.5b</a> · on-device chat history · may make mistakes</footer></main><script type="module" src="./app.js"></script></body></html>
+<form id="composer" class="composer"><label class="sr-only" for="prompt">your message</label><textarea id="prompt" placeholder="ask anything" rows="2" maxlength="2000" required></textarea><button id="send" type="submit" disabled aria-label="send message">↑</button></form>
+<p id="error" role="alert"></p>
+</main><script type="module" src="./app.js"></script></body></html>

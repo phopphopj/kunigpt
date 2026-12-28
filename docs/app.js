@@ -10,25 +10,24 @@ function render() {
   $("chat").replaceChildren();
   for (const m of messages) {
     const node = document.createElement("article"); node.className = "message " + m.role;
-    if (m.role === "assistant") { const title = document.createElement("div"); title.className = "speaker"; title.textContent = "kuzushi 1"; node.append(title); }
     const copy = document.createElement("div"); copy.textContent = m.content || "…"; node.append(copy); $("chat").append(node);
   }
-  if (engine && messages.length) $("intro").hidden = true; else $("intro").hidden = false;
+  $("main").classList.toggle("has-chat", messages.length > 0);
 }
 $("load").addEventListener("click", async () => {
   if (loading || engine) return;
   $("error").textContent = "";
-  if (!navigator.gpu) { $("load-text").textContent = "this browser does not expose webgpu. try a recent chrome or edge browser on a compatible computer."; return; }
-  loading = true; $("state").textContent = "loading model"; $("progress").hidden = false; $("load-text").textContent = "starting model download…"; sync();
+  if (!navigator.gpu) { $("error").textContent = "webgpu unavailable. try a compatible browser and device."; return; }
+  loading = true; $("load-state").textContent = "· loading…"; sync();
   try {
     const adapter = await navigator.gpu.requestAdapter(); if (!adapter) throw new Error("No compatible GPU adapter was found.");
     const { CreateMLCEngine } = await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
-    engine = await CreateMLCEngine(MODEL, {initProgressCallback: report => { $("progress").value = Math.max(0, Math.min(1, report.progress || 0)); $("load-text").textContent = "loading… " + Math.round(Math.max(0, Math.min(1, report.progress || 0)) * 100) + "%"; }});
-    $("state").textContent = "ready"; $("setup").hidden = true; $("prompt").focus(); render();
-  } catch (e) { $("state").textContent = "not loaded"; $("load-text").textContent = "could not load the model. check your connection, available memory and webgpu support; then retry."; console.error(e); }
+    engine = await CreateMLCEngine(MODEL, {initProgressCallback: report => { $("load-state").textContent = "· " + Math.round(Math.max(0, Math.min(1, report.progress || 0)) * 100) + "%"; }});
+    $("load").hidden = true; $("model-menu").hidden = false; $("prompt").focus(); render();
+  } catch (e) { $("load-state").textContent = "· retry"; $("error").textContent = "could not load the model. check your connection, free memory and webgpu support."; console.error(e); }
   finally { loading = false; sync(); }
 });
-$("clear").addEventListener("click", () => { if(busy || loading) return; messages = []; persist(); $("error").textContent = ""; render(); $("prompt").value = ""; sync(); });
+$("clear").addEventListener("click", () => { if(busy || loading) return; messages = []; persist(); $("model-menu").open = false; $("error").textContent = ""; render(); $("prompt").value = ""; sync(); });
 $("prompt").addEventListener("input", sync);
 $("prompt").addEventListener("keydown", event => { if(event.key === "Enter" && !event.shiftKey && !event.isComposing){ event.preventDefault(); if(!$("send").disabled) $("composer").requestSubmit(); }});
 $("composer").addEventListener("submit", async event => {
