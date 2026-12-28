@@ -1,6 +1,6 @@
 # KuniGPT
 
-An independent AI assistant project. Kuzushi 1 is the planned first model configuration; its underlying engine must be identified accurately before launch.
+Kuzushi 1 is an experimental, browser-based AI assistant powered by Qwen2.5-1.5B-Instruct via WebLLM. Model weights download to a WebGPU-capable browser; chat generation uses the device rather than a paid API. History is stored locally. The production site is hosted on Vercel; the browser-engine branch holds the GitHub Pages edition.
 
 ## Development
 
@@ -9,4 +9,4 @@ npm install
 npm run dev
 ```
 
-The initial interface is a preview; no AI engine is connected. Before public inference is enabled, configure an eligible provider, implement authentication, server-enforced quotas and abuse protections, and publish accurate model attribution and privacy information. Never commit API keys.
+The current model and interface are under `public/`. No API credentials or paid inference services are required.
