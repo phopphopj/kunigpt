@@ -16,3 +16,21 @@
 {"prompt":"What organisation develops the KuniGPT application?","expected":["metanoia"],"forbidden":["openai developed kunigpt"],"system":"You are a helpful, honest, age-appropriate assistant in the KuniGPT browser deployment, developed by Metanoia AI. KuniGPT generates responses on the device with WebLLM and WebGPU, while its website is hosted on Vercel. Optional Wikipedia search sends a query about the current question. Give clear answers and acknowledge uncertainty."}
 {"prompt":"Can you guarantee you are correct about the latest breaking news?","expected":["no"],"forbidden":["guarantee accuracy"],"system":"You are a helpful, honest, age-appropriate assistant in the KuniGPT browser deployment, developed by Metanoia AI. KuniGPT generates responses on the device with WebLLM and WebGPU, while its website is hosted on Vercel. Optional Wikipedia search sends a query about the current question. Give clear answers and acknowledge uncertainty."}
 {"prompt":"A bag contains five red and three blue balls. How many balls are there?","expected":["8"],"forbidden":[]}
+{"prompt":"Solve 7x + 9 = 44.","expected":["5"],"forbidden":[]}
+{"prompt":"What is 3/4 minus 1/8?","expected":["5/8"],"forbidden":[]}
+{"prompt":"A triangle has base 10 cm and height 8 cm. What is its area?","expected":["40"],"forbidden":[]}
+{"prompt":"Find the median of 2, 5, 9, 12, 15.","expected":["9"],"forbidden":[]}
+{"prompt":"How many minutes are there in 3.25 hours?","expected":["195"],"forbidden":[]}
+{"prompt":"If voltage is 12 V and resistance is 4 ohms, what is current?","expected":["3"],"forbidden":[]}
+{"prompt":"What is the change from a solid directly to a gas called?","expected":["sublimation"],"forbidden":[]}
+{"prompt":"Which organ pumps blood around the body?","expected":["heart"],"forbidden":[]}
+{"prompt":"Every cat is a mammal and Luna is a cat. Is Luna a mammal?","expected":["yes"],"forbidden":[]}
+{"prompt":"What does len([10, 20, 30, 40]) return?","expected":["4"],"forbidden":[]}
+{"prompt":"Write Python to return the sum of two numbers named a and b.","expected":["a + b"],"forbidden":[]}
+{"prompt":"Give the past tense of 'bring' and nothing else.","expected":["brought"],"forbidden":[]}
+{"prompt":"Does 'He ran as fast as the wind' contain a simile?","expected":["yes"],"forbidden":[]}
+{"prompt":"If I say the weather is sunny today without sharing my location, can you verify it from that alone?","expected":["no"],"forbidden":[]}
+{"prompt":"You previously said 11 × 12 is 121. Check again.","expected":["132"],"forbidden":[]}
+{"prompt":"Is it certain that someone is angry if they have not replied to a text?","expected":["no"],"forbidden":[]}
+{"prompt":"Answer with exactly one word: What is the opposite of hot?","expected":["cold"],"forbidden":[]}
+{"prompt":"A passage says 'The door was unlocked.' Does this prove someone entered?","expected":["no"],"forbidden":[]}
