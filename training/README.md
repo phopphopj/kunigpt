@@ -1,6 +1,6 @@
 # Kuzushi training experiment
 
-This is a training candidate, not a trained model or a production release. The live Kuzushi 1 weights stay unchanged; live prompting may be improved separately. The candidate uses Qwen/Qwen2.5-1.5B-Instruct (Apache-2.0) with QLoRA adapters. The dataset contains 85 original, illustrative examples and 18 separate held-out prompts; it is intentionally small and not a comprehensive capability or safety dataset.
+This is a training candidate, not a trained model or a production release. The live Kuzushi 1 weights stay unchanged; live prompting may be improved separately. The candidate uses Qwen/Qwen2.5-1.5B-Instruct (Apache-2.0) with QLoRA adapters. The dataset contains 164 original, illustrative examples and 36 separate held-out prompts; it is intentionally small and not a comprehensive capability or safety dataset. The expanded examples span maths, school science, reasoning, coding, multilingual responses, instruction following, honesty and eight multi-turn conversations. The final assistant reply is the training target in each example.
 
 ## GPU run
 
