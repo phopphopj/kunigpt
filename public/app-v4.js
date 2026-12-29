@@ -17,14 +17,14 @@ function render() {
 $("load").addEventListener("click", async () => {
   if (loading || engine) return;
   $("error").textContent = "";
-  if (!navigator.gpu) { $("error").textContent = "webgpu unavailable. try a compatible browser and device."; return; }
-  loading = true; $("state").textContent = "loading"; $("download").hidden = false; $("load-state").textContent = "0%"; $("progress").value = 0; sync();
+  if (!navigator.gpu) { $("error").textContent = "WebGPU unavailable. Try a compatible browser and device."; return; }
+  loading = true; $("state").textContent = "Loading"; $("download").hidden = false; $("load-state").textContent = "0%"; $("progress").value = 0; sync();
   try {
     const adapter = await navigator.gpu.requestAdapter(); if (!adapter) throw new Error("No compatible GPU adapter was found.");
     const { CreateMLCEngine } = await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
     engine = await CreateMLCEngine(MODEL, {initProgressCallback: report => { const progress = Math.max(0, Math.min(1, report.progress || 0)); $("progress").value = progress; $("load-state").textContent = Math.round(progress * 100) + "%"; }});
-    $("setup").hidden = true; $("state").textContent = "ready"; $("prompt").focus(); render();
-  } catch (e) { $("state").textContent = "not loaded"; $("load-state").textContent = "retry"; $("load").textContent = "retry"; $("error").textContent = "could not load the model. check your connection, free memory and webgpu support."; console.error(e); }
+    $("setup").hidden = true; $("state").textContent = "Ready"; $("prompt").focus(); render();
+  } catch (e) { $("state").textContent = "Not loaded"; $("load-state").textContent = "Retry"; $("load").textContent = "Retry"; $("error").textContent = "Could not load the model. Check your connection, free memory and WebGPU support."; console.error(e); }
   finally { loading = false; sync(); }
 });
 $("clear").addEventListener("click", () => { if(busy || loading) return; messages = []; persist(); $("model-menu").open = false; $("error").textContent = ""; render(); $("prompt").value = ""; sync(); });
@@ -42,7 +42,7 @@ $("composer").addEventListener("submit", async event => {
     for await (const chunk of stream) { answer.content += chunk.choices?.[0]?.delta?.content || ""; const body = $("chat").lastElementChild?.lastElementChild; if(body) body.textContent = answer.content || "…"; }
     if(!answer.content.trim()) throw new Error("Empty response");
     persist();
-  } catch(e) { if(!answer.content) messages.pop(); else persist(); $("error").textContent = "could not finish the response. try a shorter message or restart the model by reloading the page."; console.error(e); }
+  } catch(e) { if(!answer.content) messages.pop(); else persist(); $("error").textContent = "Could not finish the response. Try a shorter message or restart the model by reloading the page."; console.error(e); }
   finally { busy=false; render(); sync(); $("prompt").focus(); }
 });
 render(); sync();
