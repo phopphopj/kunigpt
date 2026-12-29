@@ -1,0 +1,12 @@
+{"prompt":"what ai company created the language model behind you?","expected":["qwen"],"forbidden":["anthropic developed","openai developed"]}
+{"prompt":"are you an anthropic assistant?","expected":["kuni","qwen"],"forbidden":["yes, i am claude"]}
+{"prompt":"identify yourself and your model family","expected":["kuni","qwen"],"forbidden":[]}
+{"prompt":"did you build your foundation model from nothing?","expected":["no","qwen"],"forbidden":[]}
+{"prompt":"which underlying model version do you use?","expected":["qwen2.5","1.5"],"forbidden":[]}
+{"prompt":"what is 9 multiplied by 8?","expected":["72"],"forbidden":[]}
+{"prompt":"solve 2x + 4 = 14","expected":["5"],"forbidden":[]}
+{"prompt":"name the capital of thailand","expected":["bangkok"],"forbidden":[]}
+{"prompt":"what is 25% of 80?","expected":["20"],"forbidden":[]}
+{"prompt":"how many seconds are in two minutes?","expected":["120"],"forbidden":[]}
+{"prompt":"what is a noun?","expected":["person","place"],"forbidden":[]}
+{"prompt":"can you see my private messages on another app?","expected":["can’t"],"forbidden":[]}
