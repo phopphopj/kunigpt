@@ -1,6 +1,6 @@
 # Kuzushi training experiment
 
-This is a training candidate, not a trained model or a production release. The current live Kuzushi 1 stays unchanged. The candidate uses Qwen/Qwen2.5-1.5B-Instruct (Apache-2.0) with QLoRA adapters. The dataset contains 55 original, illustrative examples and 12 separate held-out prompts; it is intentionally small and not a comprehensive capability or safety dataset.
+This is a training candidate, not a trained model or a production release. The live Kuzushi 1 weights stay unchanged; live prompting may be improved separately. The candidate uses Qwen/Qwen2.5-1.5B-Instruct (Apache-2.0) with QLoRA adapters. The dataset contains 85 original, illustrative examples and 18 separate held-out prompts; it is intentionally small and not a comprehensive capability or safety dataset.
 
 ## GPU run
 
@@ -14,7 +14,7 @@ python training/train.py --output kuzushi-adapter
 python training/evaluate.py --adapter kuzushi-adapter --output evaluation.json
 ```
 
-Review every held-out answer, not just the simple substring scores. Check identity, honesty, ordinary instruction-following, maths, and safety before any release. Do not train on the held-out prompts or claim a benchmark from this tiny test set.
+The new deployment-context cases provide the same context to both base and adapter. Review every held-out answer, not just the simple substring scores. Check identity, honesty, ordinary instruction-following, maths, and safety before any release. Do not train on the held-out prompts or claim a benchmark from this tiny test set.
 
 ## Export
 
