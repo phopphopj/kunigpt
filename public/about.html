@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>About KuniGPT</title>
+<link rel="stylesheet" href="/styles-v5.css">
+<style>
+.site-header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}.site-nav{width:min(calc(100% - 40px),680px);height:60px;margin:0 auto;display:flex;justify-content:flex-end;align-items:center;gap:8px}.site-nav button,.site-nav a{font:inherit;font-size:13px;color:var(--fg);text-decoration:none;background:transparent;border:1px solid transparent;border-radius:9px;padding:9px 12px;white-space:nowrap}.site-nav #clear{border-color:#3b3b3b;background:#202020}.site-nav a{color:var(--muted)}.site-nav a:hover,.site-nav button:hover:not(:disabled){background:#2a2a2a;color:var(--fg)}.site-nav a:focus-visible{outline:2px solid #bbb;outline-offset:3px}main{min-height:calc(100dvh - 60px - env(safe-area-inset-top))}@media(max-width:600px){.site-nav{width:calc(100% - 32px);height:56px;gap:4px}.site-nav button,.site-nav a{padding:8px 10px}main{min-height:calc(100dvh - 56px - env(safe-area-inset-top))}}
+.about-page{justify-content:flex-start;gap:0;padding:clamp(40px,9vh,96px) 0 40px;min-height:calc(100dvh - 60px)}
+.about-page h1{font-size:clamp(38px,7vw,60px);font-weight:650;letter-spacing:-.055em;line-height:1.05;margin:0 0 12px}
+.about-page .byline{font-size:14px;color:var(--muted);margin:0 0 36px}
+.about-page p{line-height:1.65;margin:0}
+.about-page .intro{font-size:17px;max-width:560px;color:#dedede}
+.about-section{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.about-section h2{font-size:17px;letter-spacing:-.01em;font-weight:600;margin:0 0 12px}
+.about-section p,.about-section dd{font-size:14px;color:var(--muted)}
+.about-section a{color:var(--fg);text-underline-offset:3px}
+.about-section dl{display:grid;grid-template-columns:minmax(104px,1fr) 2fr;gap:12px 20px;margin:0;padding:0}
+.about-section dt{font-size:13px;color:var(--fg);font-weight:500}
+.about-section dd{margin:0;overflow-wrap:anywhere}
+.about-page .start-chat{align-self:flex-start;display:inline-block;color:#171717;background:#f2f2f2;text-decoration:none;font-weight:600;font-size:14px;border-radius:9px;padding:11px 18px;margin-top:36px}
+.about-page a:focus-visible{outline:2px solid #aaa;outline-offset:4px}
+</style>
+</head>
+<body>
+<header class="site-header"><nav class="site-nav" aria-label="Main navigation"><a href="/">Chat</a></nav></header>
+<main class="about-page">
+<h1>About KuniGPT</h1>
+<p class="byline">Developed by Metanoia AI</p>
+<p class="intro">An experimental AI assistant that runs directly on your device, with a focus on simplicity, accessibility and privacy.</p>
+<section class="about-section" aria-labelledby="model-info">
+<h2 id="model-info">Kuzushi 1</h2>
+<dl>
+<dt>Model family</dt><dd>Kuzushi</dd>
+<dt>Base model</dt><dd><a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct" target="_blank" rel="noopener noreferrer">Qwen2.5-1.5B-Instruct</a></dd>
+<dt>Parameters</dt><dd>1.54 billion</dd>
+<dt>Engine</dt><dd><a href="https://github.com/mlc-ai/web-llm" target="_blank" rel="noopener noreferrer">WebLLM</a> · WebGPU</dd>
+<dt>Base license</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache 2.0</a></dd>
+</dl>
+</section>
+<section class="about-section"><h2>Local by design</h2><p>The model downloads on first load and generates responses on compatible devices without cloud-based AI inference. Conversations are stored in your browser; starting a new chat clears the current conversation on this device.</p></section>
+<section class="about-section"><h2>Wikipedia search</h2><p>When you turn on Wikipedia, a search query based on your next question is sent to Wikipedia. KuniGPT uses the returned article excerpts to generate an answer locally and provides article links. Wikipedia content is available under its applicable licenses, including <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p></section>
+<section class="about-section"><h2>Limitations</h2><p>KuniGPT is an experimental project. It may produce incorrect or incomplete answers, and performance depends on your device. Kuzushi 1 uses an existing base model; it has not been independently trained from scratch.</p></section>
+<a class="start-chat" href="/">Start chatting</a>
+</main>
+</body>
+</html>
